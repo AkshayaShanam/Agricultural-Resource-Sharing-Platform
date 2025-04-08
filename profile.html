@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        
+        .sidebar ul li.active {
+            background-color: #1B5E20;; /* Green highlight */
+            color: white;
+            font-weight: bold;
+        }
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 15px 5px;
+        }
+        .profile-header{
+            margin: 50px 5px;
+        }
+        .farmer-container {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 930px;
+            border-left: 6px solid var(--primary-color);
+            margin-top: 25px;
+        }
+
+        /* Farmer Image */
+        .farmer-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 3px solid var(--primary-color);
+        }
+
+        /* Farmer Details */
+        .farmer-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .farmer-details h2 {
+            margin: 0;
+            font-size: 22px;
+            color: var(--text-color);
+        }
+
+        .farmer-details p {
+            margin: 5px 0;
+            font-size: 16px;
+            color: #555;
+        }
+        /*edit*/
+        .edit-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            width: 930px;
+            text-align: center;
+            margin-top: 27px;
+        }
+        .info-boxes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .info-box h4 {
+            margin: 0;
+            font-size: 14px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .info-box p {
+            margin: 5px 0 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .edit-profile-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1B5E20;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .edit-profile-btn i {
+            margin-right: 8px;
+        }
+
+        .edit-profile-btn:hover {
+            background: #218838;
+        }
+        .container {
+            width: 100%;
+            max-width: 930px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 25px;
+        }
+        
+        /* Resource Form Styling */
+        .resource-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .resource-form input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        #addResourceBtn {
+            background-color: #1B5E20;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        
+        #addResourceBtn:hover {
+            background-color:#1B5E20;
+        }
+        
+        /* Resource List Section */
+        .resource-list {
+            margin-top: 20px;
+        }
+        
+        .resource-card {
+            display: flex;
+            align-items: center;
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative; /* Ensure delete button is positioned inside */
+        }
+        
+        .resource-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            margin-right: 15px;
+            object-fit: cover;
+            border: 2px solid #1B5E20;
+        }
+        
+        .resource-info h3 {
+            margin: 0;
+            color: #1B5E20;
+        }
+        
+        .resource-info p {
+            margin: 5px 0 0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        
+        /* Delete Button */
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;  /* Fixes the position */
+            background: #ff5252;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .delete-btn:hover {
+            background: #d32f2f;
+        }
+
+        #resourceCost::-webkit-outer-spin-button,
+        #resourceCost::-webkit-inner-spin-button {
+             -webkit-appearance: none;
+             margin: 0;
+        }
+
+/* Hide number input arrows (for Firefox) */
+#resourceCost {
+    -moz-appearance: textfield;
+}
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1> <i class="fas fa-tractor"></i> FarmShare</h1>
+        <ul>
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="resources.html"><i class="fas fa-tools"></i> Resources</a></li>
+            <li class="active"><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+            <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+            <li><a href="setting.html"><i class="fas fa-cog"></i> Settings</a></li>
+            <li id="logout-btn"><a><i class="fas fa-sign-out-alt"></i> Logout</a></li> <!-- Logout stays the same -->
+        </ul>
+    </div>
+    <div class="main-content"> 
+        <!-- 1 -->
+        <header>
+            <div class="user-info" style="height:20px">
+                <i class="fas fa-user"></i><h2 style="font-size:28px;">Profile</h2>
+            </div>
+        </header>
+        <!-- 2-->
+        <div class="farmer-container">
+            <img src="./Images/fam1.jpeg" alt="Farmer Photo" class="farmer-image">
+            <div class="farmer-details">
+                <h2>Hanmandlu</h2>
+                <p>Email: hanmandlu81@email.com</p>
+                <p>Contact: +91 98765 43210</p>
+            </div>
+        </div>
+        <!-- 3 -->
+        <div class="edit-container">
+            <div class="info-boxes">
+                <div class="info-box">
+                    <h4>Available Resources</h4>
+                    <p>Tractor,Harvestor</p>
+                </div>
+                <div class="info-box">
+                    <h4>LOCATION</h4>
+                    <p>Nizamabad dist,Varni</p>
+                </div>
+                <div class="info-box">
+                    <h4>ACCOUNT CREATED</h4>
+                    <p>May 15, 2022</p>
+                </div>
+                <div class="info-box">
+                    <h4>LAST LOGIN</h4>
+                    <p>June 10, 2023</p>
+                </div>
+            </div>
+    
+            <button class="edit-profile-btn" id="edit-btn">
+                <i class="fas fa-edit"></i> Edit Profile
+            </button>
+            
+        </div>
+        <div class="container">
+            <!-- Resource Input Section -->
+            <div class="resource-form">
+                <h2>Add a Resource</h2>
+                <input type="text" id="resourceName" placeholder="Resource Name">
+                <input type="number" id="resourceCost" placeholder="Enter cost" required />
+                <input type="file" id="resourceImage" accept="image/*" required>
+                <button id="addResourceBtn">Add Resource</button>
+            </div>
+    
+            <!-- Resource Display Section -->
+            <div class="resource-list" id="resourceList">
+                <h2>Available Resources</h2>
+                <!-- Resources will be dynamically added here -->
+            </div>
+        </div>
+    
+
+        <!-- 🚀 Logout Popup -->
+        <div id="logout-popup" class="popup-container">
+            <div class="popup">
+                <h2>Confirm Logout</h2>
+                <p>Are you sure, you want to log out?</p>
+                <button id="confirm-logout">Yes</button>
+                <button id="cancel-logout">Cancel</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Logout Popup Handlers
+        document.getElementById("logout-btn").addEventListener("click", function() {
+            document.getElementById("logout-popup").style.display = "flex";
+        });
+
+        document.getElementById("confirm-logout").addEventListener("click", function() {
+            window.location.href = "index.html";
+        });
+
+        document.getElementById("cancel-logout").addEventListener("click", function() {
+            document.getElementById("logout-popup").style.display = "none";
+        });
+        document.getElementById('edit-btn').addEventListener('click', function() {
+            // In a real app, this would open an edit profile modal/form
+            alert('Edit profile functionality would open a form in a real application');
+        });
+
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const resourceNameInput = document.getElementById("resourceName");
+            const resourceCostInput = document.getElementById("resourceCost");
+            const resourceImageInput = document.getElementById("resourceImage");
+            const addResourceBtn = document.getElementById("addResourceBtn");
+            const resourceList = document.getElementById("resourceList");
+        
+            // Function to Add Resource
+            function addResource() {
+                let name = document.getElementById("resourceName").value.trim();
+                let cost = document.getElementById("resourceCost").value.trim(); // Get cost as input
+                let image = document.getElementById("resourceImage").value.trim();
+            
+                if (name === "" || cost === "" || image === "") {
+                    alert("Please fill in all fields.");
+                    return;
+                }
+
+                // Convert cost to number and check if it's negative
+                let costValue = parseFloat(cost);
+                if (costValue < 0) {
+                    alert("Cost cannot be negative. Please enter a valid cost.");
+                    return;
+                }
+
+                
+            
+                let resourceContainer = document.createElement("div");
+                resourceContainer.classList.add("resource-card");
+                resourceContainer.innerHTML = `
+                    <button class="delete-btn" onclick="this.parentElement.remove()">🗑️</button>
+                    <img src="${image}" alt="${name}" class="resource-img">
+                    <div class="resource-info">
+                        <h3>${name}</h3>
+                        <p>Cost: ₹${cost}</p>
+                    </div>
+                `;
+            
+                document.getElementById("resourceList").appendChild(resourceContainer);
+            
+                // Clear input fields after adding
+                document.getElementById("resourceName").value = "";
+                document.getElementById("resourceCost").value = "";
+                document.getElementById("resourceImage").value = "";
+            }
+            
+        
+            // Event Listener for Add Button
+            addResourceBtn.addEventListener("click", addResource);
+        });
+    </script>
+
+</body>
+</html>

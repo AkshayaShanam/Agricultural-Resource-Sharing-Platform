@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selected Resource</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        /* Fonts & General Setup */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #56ab2f, #a8e063);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: black;
+            position: relative;
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-size: 18px;
+            color: black;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .container:hover {
+            transform: scale(1.02);
+        }
+
+        /* Image Section */
+        .image-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .product-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Details Section */
+        .details {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 {
+            font-size: 36px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            font-size: 18px;
+            color: #000000;
+            line-height: 1.6;
+        }
+
+        /* Owner Information */
+        .owner-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+        }
+
+        .owner-info h3 {
+            font-size: 24px;
+            color: #000000;
+        }
+
+        .owner-info p {
+            font-size: 18px;
+            margin: 5px 0;
+        }
+
+        /* Contact Button */
+        .contact-btn {
+            background: #00641e;
+            color: rgb(255, 255, 255);
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            margin-top: 15px;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 10px rgba(27, 255, 94, 0.4);
+        }
+
+        .contact-btn:hover {
+            background: #004d16;
+            box-shadow: 0 6px 15px rgba(76, 92, 81, 0.7);
+            transform: scale(1.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .image-section {
+                order: -1;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .price {
+                font-size: 24px;
+            }
+
+            .description, .owner-info p {
+                font-size: 16px;
+            }
+
+            .contact-btn {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .price {
+                font-size: 20px;
+            }
+
+            .description, .owner-info p {
+                font-size: 14px;
+            }
+
+            .contact-btn {
+                font-size: 14px;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Back Button -->
+    <button class="back-btn" onclick="goBack()">
+        <i class="fas fa-arrow-left"></i> Back
+    </button>
+
+    <div class="container">
+        <!-- Image Section -->
+        <div class="image-section">
+            <img id="product-img" class="product-img" src="./images/tractor.jpg" alt="Product Image">
+        </div>
+
+        <!-- Details Section -->
+        <div class="details">
+            <h2 id="product-name">Tractor</h2>
+            <p class="price" id="product-price">₹30,000</p>
+            <p class="description">A powerful and efficient agricultural machine designed to enhance farming productivity.</p>
+
+            <div class="owner-info">
+                <h3>Owner Details</h3>
+                <p><strong>Name:</strong> <span id="owner-name">Laxman</span></p>
+                <p><strong>Location:</strong> <span id="owner-location">Nizambad, Telangana</span></p>
+                <p><strong>Contact:</strong> <span id="owner-contact">+9285767385</span></p>
+            </div>
+
+            <button class="contact-btn">Request Resource</button>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.location.href = "resources.html";
+        }
+    </script>
+
+</body>
+</html>
