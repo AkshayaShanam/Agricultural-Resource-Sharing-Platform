@@ -674,3 +674,7 @@ header.header-sm{
     display: block;
     margin-bottom: 1rem;
 }
+
+.contact-row{
+    transform:translate(25%,0%)
+}

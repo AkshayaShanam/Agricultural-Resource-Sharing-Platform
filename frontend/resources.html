@@ -25,6 +25,12 @@
             border-radius: 10px;
             text-align: center;
             box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            width: 270px;       /* fixed width */
+            height: 400px;
         }
         .product-card img {
             width: 250px; /* Set a fixed width */
@@ -83,66 +89,14 @@
         </section>
 
         <div class="product-container" id="product-list">
-            <div class="product-card" data-name="Tractor" data-price="500" data-image="tractor.jpg">
+            <div class="product-card" data-id="9">
                 <img src="./images/tractor.jpg" alt="Tractor" >
                 <h3>Tractor</h3>
                 <p>₹500</p>
                 <button onclick="selectProduct(this)">Select</button>
             </div>
-            <div class="product-card" data-name="Rotavator" data-price="750" data-image="chair2.png">
-                <img src="./images/rotavator.jpg" alt="Rotavator" width="600px" height="360px">
-                <h3>Rotavator</h3>
-                <p>₹750</p>
-                <button onclick="selectProduct(this)">Select</button>
-            </div>
-            <div class="product-card" data-name="Seed Driller" data-price="600" data-image="chair4.png">
-                <img src="./images/seedDriller.jpg" alt="Seed Driller" width="600px" height="360px">
-                <h3>Seed Driller</h3>
-                <p>₹600</p>
-                <button onclick="selectProduct(this)">Select</button>
-            </div>
-            <div class="product-card" data-name="Combine Harvester" data-price="2000" data-image="chair2.png">
-                <img src="./images/harvester.jpg" alt="Rotavator" ">
-                <h3>Combine Harvester</h3>
-                <p>₹2000</p>
-                <button onclick="selectProduct(this)">Select</button>
-            </div>
-            <div class="product-card" data-name="Sprayer" data-price="500" data-image="chair2.png">
-                <img src="./images/sprayer.jpg" alt="Rotavator" width="600px" height="360px">
-                <h3>Sprayer</h3>
-                <p>₹400</p>
-                <button onclick="selectProduct(this)">Select</button>
-            </div>
-            <div class="product-card" data-name="Irrigation pump" data-price="600" data-image="chair2.png">
-                <img src="./images/irrigation.jpg" alt="Rotavator" width="600px" height="360px">
-                <h3>Irrigation pump</h3>
-                <p>₹600</p>
-                <button onclick="selectProduct(this)">Select</button>
-            </div>
-            <div class="product-card" data-name="Chainsaw" data-price="750" data-image="chair2.png">
-                <img src="./images/chainsaw.jpg" alt="Rotavator" width="600px" height="360px">
-                <h3>Chainsaw</h3>
-                <p>₹450</p>
-                <button onclick="selectProduct(this)">Select</button>
-            </div>
-            <div class="product-card" data-name="Plow" data-price="450" data-image="chair2.png">
-                <img src="./images/plow.jpg" alt="Rotavator" width="600px" height="360px">
-                <h3>Plow</h3>
-                <p>₹550</p>
-                <button onclick="selectProduct(this)">Select</button>
-            </div>
-            <div class="product-card" data-name="Cultivator" data-price="500" data-image="chair2.png">
-                <img src="./images/cultivator.jpg" alt="Rotavator" width="600px" height="360px">
-                <h3>Cultivator</h3>
-                <p>₹500</p>
-                <button onclick="selectProduct(this)">Select</button>
-            </div>
-            <div class="product-card" data-name="Seeder" data-price="600" data-image="chair2.png">
-                <img src="./images/seeder.jpg" alt="Rotavator" width="600px" height="360px">
-                <h3>Seeder</h3>
-                <p>₹600</p>
-                <button onclick="selectProduct(this)">Select</button>
-            </div>
+        
+         
         </div>
         <!-- 🚀 Logout Popup -->
         <div id="logout-popup" class="popup-container">
@@ -155,38 +109,102 @@
         </div>
 
         <script>
-             document.getElementById("logout-btn").addEventListener("click", function() {
+            document.getElementById("logout-btn").addEventListener("click", function() {
                 document.getElementById("logout-popup").style.display = "flex";
             });
-
+        
             document.getElementById("confirm-logout").addEventListener("click", function() {
-                window.location.href = "index.html";
+                localStorage.removeItem("token");
+                window.location.href= "index.html";
             });
-
+        
             document.getElementById("cancel-logout").addEventListener("click", function() {
                 document.getElementById("logout-popup").style.display = "none";
             });
+        
             document.getElementById("search").addEventListener("input", function () {
                 let filter = this.value.toLowerCase();
                 let products = document.querySelectorAll(".product-card");
                 products.forEach(product => {
                     let name = product.getAttribute("data-name").toLowerCase();
                     if (name.includes(filter)) {
-                        product.style.display = "block";
+                        product.style.display = "flex"; // Changed to flex
                     } else {
                         product.style.display = "none";
                     }
                 });
             });
-
-            function selectProduct(button) {
-                let product = button.closest(".product-card");
-                let name = encodeURIComponent(product.getAttribute("data-name"));
-                let price = product.getAttribute("data-price");
-                let image = encodeURIComponent(product.getAttribute("data-image"));
-                window.location.href = `select.html?name=${name}&price=${price}&image=${image}`;
+        
+            document.addEventListener("DOMContentLoaded", async function() {
+                const token = localStorage.getItem("token");
+                if (!token) {
+                    alert("You must be logged in.");
+                    window.location.href = "login.html";
+                    return;
+                }
+        
+                try {
+                    const res = await fetch("http://localhost:5001/api/resources/district", {
+                        method: "GET",
+                        headers: {
+                            "Authorization": `Bearer ${token}`
+                        }
+                    });
+        
+                    if (!res.ok) {
+                        throw new Error("Failed to fetch resources");
+                    }
+        
+                    const data = await res.json();
+                    displayResources(data);
+        
+                } catch (err) {
+                    console.error("Fetch Resources Error:", err);
+                    alert("Error fetching available resources.");
+                }
+            });
+        
+            function displayResources(resources) {
+                const productList = document.getElementById("product-list");
+                productList.innerHTML = '';
+        
+                if (resources.length === 0) {
+                    productList.innerHTML = "<h3>No resources available from your district right now!</h3>";
+                    return;
+                }
+        
+                resources.forEach(resource => {
+                    const productCard = document.createElement("div");
+                    productCard.classList.add("product-card");
+                    productCard.setAttribute("data-id", resource.resource_id); // ✅ Set data-id
+                    productCard.setAttribute("data-name", resource.resource_name); // ✅ Set data-name for search
+        
+                    productCard.innerHTML = `
+                        <img src="${resource.resource_image}" alt="${resource.resource_name}">
+                        <h3>${resource.resource_name}</h3>
+                        <p>₹${resource.resource_cost}</p>
+                        <button onclick="selectProduct(this)">Select</button>
+                    `;
+        
+                    productList.appendChild(productCard);
+                });
             }
+        
+            function selectProduct(button) {
+                const product = button.closest(".product-card");
+                const resourceId = product.getAttribute("data-id");
+        
+                if (!resourceId) {
+                    alert("No resource selected!");
+                    return;
+                }
+        
+                window.location.href = `select.html?id=${resourceId}`; // ✅ Passing resource ID
+            }
+            
         </script>
+        
+        
     </div>
 </body>
 </html>

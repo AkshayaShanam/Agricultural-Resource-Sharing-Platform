@@ -9,7 +9,7 @@
         <!-- font awesome cdn -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
         <!-- fonts -->
-        <link rel = "stylesheet" href = "font/fonts.css">
+        <link rel = "stylesheet" href = "css/fonts.css">
         <!-- normalize css -->
         <link rel = "stylesheet" href = "css/normalize.css">
         <!-- custom css -->
@@ -231,9 +231,7 @@
                     
                                 <button type="submit" class="login-btn" id="submit-btn">Login</button>
                                 
-                                <div class="forgot-password" id="forgot-password" style="text-align: center; margin-top: 10px;">
-                                    <a href="forgotpass.html" style="color: #4CAF50; text-decoration: none;">Forgot Password?</a>
-                                </div>
+                               
                                     
                              
                                 <div class="register-link">
@@ -255,129 +253,103 @@
             const formTitle = document.getElementById("form-title");
             const nameGroup = document.getElementById("name-group");
             const submitBtn = document.getElementById("submit-btn");
-            const forgotPassword = document.getElementById("forgot-password");
-
+            
             const registerLinkContainer = document.querySelector(".register-link");
             const closeBtn = document.getElementById("close-btn");
-        
-            const emailInput = document.getElementById("email"); // Assuming an email input field
-            const passwordInput = document.getElementById("password"); // Assuming a password input field
-            const nameInput = document.getElementById("name"); // Only used for registration
-        
+            
+            const emailInput = document.getElementById("email");
+            const passwordInput = document.getElementById("password");
+            const nameInput = document.getElementById("name");
+            
             let isLoginForm = true;
             
             function toggleHandler(e) {
                 e.preventDefault();
                 isLoginForm = !isLoginForm;
-        
+            
                 if (isLoginForm) {
                     formTitle.innerText = "FarmShare Login";
                     submitBtn.innerText = "Login";
                     nameGroup.style.display = "none";
-                    forgotPassword.style.display="block";
                     registerLinkContainer.innerHTML = `Don't have an account? <a id="toggle-link">Register here</a>`;
                 } else {
                     formTitle.innerText = "Sign Up";
                     submitBtn.innerText = "Register";
                     nameGroup.style.display = "block";
-                    forgotPassword.style.display="none";
                     registerLinkContainer.innerHTML = `Already have an account? <a id="toggle-link">Login here</a>`;
                 }
-        
-                // Reassign event listener to new toggle link
+            
                 document.getElementById("toggle-link").addEventListener("click", toggleHandler);
             }
-        
+            
             toggleLink.addEventListener("click", toggleHandler);
-        
-            // Redirect to index.html on close button click
             closeBtn.addEventListener("click", () => {
                 window.location.href = "index.html";
             });
-        
-            // Validate fields before login or signup
-            submitBtn.addEventListener("click", (e) => {
+            
+            submitBtn.addEventListener("click", async (e) => {
                 e.preventDefault();
-                if (isLoginForm) {
-                    if (emailInput.value.trim() === "" || passwordInput.value.trim() === "") {
-                        alert("Please fill in all login fields.");
+            
+                const email = emailInput.value.trim();
+                const password = passwordInput.value.trim();
+                const username = nameInput.value.trim();
+            
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?#&])[A-Za-z\d@$!%*?#&]{8,}$/;
+            
+                if (!email || !password || (!isLoginForm && !username)) {
+                    alert("Please fill in all required fields.");
+                    return;
+                }
+            
+                if (/\s/.test(email) || /\s/.test(password) || (!isLoginForm && /\s/.test(username))) {
+                    alert("Fields must not contain spaces.");
+                    return;
+                }
+            
+                if (!emailPattern.test(email)) {
+                    alert("Invalid email format.");
+                    return;
+                }
+            
+                if (!passwordPattern.test(password)) {
+                    alert("Password must be at least 8 characters long, with uppercase, lowercase, number, and special character.");
+                    return;
+                }
+            
+                try {
+                    const endpoint = isLoginForm ? "/api/users/login" : "/api/users";
+                    const payload = isLoginForm
+                        ? { email, password }
+                        : { username, email, password };
+            
+                    const response = await fetch(`http://localhost:5001${endpoint}`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+            
+                    const data = await response.json();
+            
+                    if (!response.ok) {
+                        alert(data.error || "An error occurred");
                         return;
                     }
-
-                    //Email validation 
-                    let emailPattern=/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
-                    if (emailInput.value.trim().includes(" ")) {
-                        alert("Email should not contain spaces.");
-                        return;
+            
+                    if (isLoginForm) {
+                        // Store token (optional): localStorage.setItem("token", data.token);
+                        localStorage.setItem("token", data.token);
+                        alert("Login successful!");
+                        window.location.href = "dashboard.html";
+                    } else {
+                        alert("Registration successful! Please log in.");
+                        toggleHandler(e); // Switch back to login
                     }
-
-                    //validate password
-                    if (!emailPattern.test(emailInput.value.trim())) {
-                        alert("Enter valid email, eg : farmer@gmail.com.");
-                        return;
-                    }
-                    
-                    // Password validation pattern
-                    let passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-                    if (password.value.trim().includes(" ")) {
-                        alert("password should not contain spaces.");
-                        return;
-                    }
-
-                    // Validate password
-                    if (!passwordPattern.test(passwordInput.value.trim())) {
-                        alert("Password must be at least 8 characters long, with at least one uppercase letter, one lowercase letter, one number, and one special character.");
-                        return;
-                    }
-                    // Redirect to dashboard on successful login
-                    window.location.href = "dashboard.html";
-                } else {
-                    if (
-                        nameInput.value.trim() === "" || 
-                        emailInput.value.trim() === "" || 
-                        passwordInput.value.trim() === ""
-                    ) {
-                        alert("Please fill in all registration fields.");
-                        return;
-                    }
-                    if (emailInput.value.trim() === "" || passwordInput.value.trim() === "") {
-                        alert("Please fill in all login fields.");
-                        return;
-                    }
-
-                    //Email validation 
-                    let emailPattern=/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
-                    if (emailInput.value.trim().includes(" ")) {
-                        alert("Email should not contain spaces.");
-                        return;
-                    }
-
-                    //validate password
-                    if (!emailPattern.test(emailInput.value.trim())) {
-                        alert("Enter valid email, eg : farmer@gmail.com.");
-                        return;
-                    }
-                    
-                    // Password validation pattern
-                    let passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-                    if (password.value.trim().includes(" ")) {
-                        alert("password should not contain spaces.");
-                        return;
-                    }
-
-                    // Validate password
-                    if (!passwordPattern.test(passwordInput.value.trim())) {
-                        alert("Password must be at least 8 characters long, with at least one uppercase letter, one lowercase letter, one number, and one special character.");
-                        return;
-                    }
-                    // Show alert for successful registration
-                    alert("Registration Successful! Please log in.");
-                    toggleHandler(e);
+                } catch (err) {
+                    console.error("Error:", err);
+                    alert("Something went wrong. Please try again.");
                 }
             });
-
 
         </script>
     </body>
