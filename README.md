@@ -330,21 +330,6 @@ git push origin feature/NewFeature
 
 ---
 
-
-# 👩‍💻 Author
-
-**Shanam Akshaya**
-
-🎓 B.Tech – Computer Science & Engineering (Data Science)
-
-📧 Email: 23211a67b1@bvrit.ac.in
-
-🔗 GitHub: https://github.com/AkshayaShanam
-
-🔗 LinkedIn: https://www.linkedin.com/in/akshaya-shanam/
-
----
-
-## ⭐ If you found this project helpful, please consider giving it a Star!
+## 
 
 Thank you for visiting **FarmShare – Agricultural Resource Sharing Platform** 🌾
